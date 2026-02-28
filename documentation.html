@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HorizonCast AI - Documentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            background-color: #f3f4f6;
+        }
+        .page {
+            background-color: white;
+            width: 100%;
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 60px 80px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            min-height: 1100px;
+        }
+        h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+        h2 { font-size: 20px; font-weight: 700; margin-top: 24px; margin-bottom: 12px; }
+        h3 { font-size: 16px; font-weight: 700; margin-top: 16px; margin-bottom: 8px; color: #12a549; }
+        p, li { font-size: 14px; line-height: 1.6; color: #374151; }
+        ul { list-style-type: disc; padding-left: 20px; margin-bottom: 16px; }
+        li { margin-bottom: 4px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; }
+        th { background-color: #12a549; color: white; text-align: left; padding: 10px; border: 1px solid #e5e7eb; }
+        td { padding: 10px; border: 1px solid #e5e7eb; vertical-align: top; }
+        .demo-link { color: #12a549; text-decoration: underline; font-weight: 600; }
+        @media (max-width: 850px) {
+            .page { padding: 40px 20px; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <h1>HorizonCast AI</h1>
+        <p class="font-bold text-lg mb-2">Predict what’s next in your IoT data — quickly and confidently.</p>
+        <p class="mb-8"><a href="#" class="demo-link">Demo Link</a></p>
+
+        <section>
+            <h2>1. The Problem</h2>
+            <ul>
+                <li>Traditional forecasting requires model training, tuning, and data science expertise.</li>
+                <li>Many teams lack sufficient historical data or ML resources to build custom models.</li>
+                <li>Forecasting tools often produce single-point predictions without uncertainty ranges.</li>
+                <li>Irregular sampling, missing data, and outliers reduce forecast reliability.</li>
+                <li>Operational teams need answers in minutes not weeks.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>2. Our Solution</h2>
+            <p>The NextHorizon IoT makes it easy to see what’s coming next in your sensor data. Simply upload your CSV file, and within seconds you receive a clear forecast with no model training or technical setup required. The system automatically understands trends and patterns in your data and provides not just one prediction, but a range of possible outcomes so you can plan with confidence. It turns raw IoT data into simple, forward-looking insights that any team can use.</p>
+        </section>
+
+        <section>
+            <h2>3. Traditional vs. Zero-Shot: A Comparison</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Step</th>
+                        <th>Traditional Forecasting</th>
+                        <th>Zero-Shot Forecasting (This App)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Collect historical data</td>
+                        <td>Collect historical data</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Design and train a model (hours to days)</td>
+                        <td><strong>(skipped entirely)</strong></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Validate and tune the model</td>
+                        <td><strong>(skipped entirely)</strong></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Deploy the model to production</td>
+                        <td><strong>(skipped entirely)</strong></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Generate a forecast</td>
+                        <td>Generate a forecast</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>4. Key Differentiators</h2>
+            <ul>
+                <li>Instant forecasting without the need to build or train custom models</li>
+                <li>Clear uncertainty ranges to support risk-aware operational decisions</li>
+                <li>Automatic data quality checks with built-in cleaning and standardization</li>
+                <li>Transparent, audit-ready outputs with complete run-level traceability</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>5. Data Inputs</h2>
+            <ul>
+                <li>Sensor data in the form of CSV Files</li>
+                <li>Supports single-sensor and multi-sensor data format</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>6. Platform Workflow</h2>
+            <div class="space-y-4">
+                <div>
+                    <h3>Data Ingestion</h3>
+                    <p>Accepts IoT time-series data via CSV upload. Validates file structure, parses timestamps, detects sensor streams, and checks numeric integrity.</p>
+                </div>
+                <div>
+                    <h3>Automatic Data Profiling</h3>
+                    <p>Analyzes uploaded data to detect sampling frequency, time range, statistical properties, missing values, irregular intervals, and outliers. Generates quality flags before forecasting.</p>
+                </div>
+                <div>
+                    <h3>Data Standardization & Preparation</h3>
+                    <p>Resamples data to a uniform time grid, applies selected missing-value policy (LINEAR / FFILL / DROP), optionally performs outlier Winsorization, and extracts the most recent 1,024 data points as the model context window.</p>
+                </div>
+                <div>
+                    <h3>Zero-Shot Forecast Generation</h3>
+                    <p>Sends structured time-series input to the Lag-Llama foundation model. The model performs lag feature extraction, transformer encoding, and probabilistic decoding to generate future predictions without task-specific training.</p>
+                </div>
+                <div>
+                    <h3>Probabilistic Forecast Output</h3>
+                    <p>Produces P10 (lower bound), P50 (median), and P90 (upper bound) estimates for each future time step. Quantifies uncertainty rather than providing a single deterministic value.</p>
+                </div>
+                <div>
+                    <h3>Quality Validation & Safeguards</h3>
+                    <p>Validates output schema, quantile ordering (P10 ≤ P50 ≤ P90), and numeric consistency. Flags potential reliability issues such as low data volume, high missing rates, regime shifts, or long forecast horizons.</p>
+                </div>
+                <div>
+                    <h3>Interactive Visualization & Export</h3>
+                    <p>Displays historical data, forecast median, and uncertainty bands in an interactive chart. Provides downloadable forecast CSV and configuration JSON for reproducibility and audit tracking.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Delivered Insights</h2>
+            <ul>
+                <li>Transformed raw IoT sensor data into actionable future predictions</li>
+                <li>Delivered probabilistic forecasts with clear uncertainty visibility</li>
+                <li>Highlighted data quality issues to improve reliability and trust</li>
+                <li>Allows users to download results for reporting or further analysis.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>8. Best Practices</h2>
+            <ul>
+                <li><strong>Zero-Shot Forecasting Capability</strong> – Generates accurate forecasts instantly without any model training, fine-tuning, or ML expertise required.</li>
+                <li><strong>Context-Aware Intelligence</strong> – Automatically focuses on the most recent 1,024 data points to prioritize current operational patterns.</li>
+                <li><strong>Reproducible & Audit-Ready</strong> – Each forecast run is stamped with configuration metadata for traceability and compliance needs.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>9. Target Industries</h2>
+            <div class="space-y-4">
+                <div>
+                    <h3 class="text-slate-900">Manufacturing</h3>
+                    <p>Manufacturing plants rely on vibration and temperature sensors to prevent equipment failures, but irregular data, missing readings, and unnoticed anomaly trends often lead to reactive maintenance and costly downtime. When early warning signals are missed, production lines can halt, impacting efficiency and increasing operational costs.</p>
+                    <p class="font-bold mt-2">How this platform helps:</p>
+                    <ul>
+                        <li>Predict what may happen to machines and sensors next</li>
+                        <li>Spot possible problems before they happen</li>
+                        <li>Plan maintenance in advance</li>
+                        <li>Reduce breakdowns and downtime</li>
+                        <li>Make better decisions with clearer future insights</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-slate-900">Energy & Utilities</h3>
+                    <p>Energy and utility providers rely on smart meter and grid data to balance supply and demand, but sudden peak loads and irregular readings often make accurate forecasting difficult. When demand spikes are not anticipated in time, it can strain infrastructure, increase energy waste, and raise operational costs.</p>
+                    <p class="font-bold mt-2">How this platform helps:</p>
+                    <ul>
+                        <li>Forecast short-term energy demand accurately</li>
+                        <li>Detect potential peak load risks in advance</li>
+                        <li>Support proactive load balancing decisions</li>
+                        <li>Reduce grid stress and energy waste</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>10. Business Impacts</h2>
+            <p><strong>Speed:</strong> Minutes vs. weeks for actionable insights.</p>
+            <p><strong>Risk Reduction:</strong> P10/P90 bounds enable conservative planning.</p>
+            <p><strong>Cost Savings:</strong> Proactive maintenance/optimization (e.g., $50K/year per plant).</p>
+            <p><strong>Compliance:</strong> Reproducible JSON configs</p>
+        </section>
+
+        <footer class="mt-12 pt-8 border-t border-gray-200 text-center text-gray-400 text-xs">
+            &copy; 2024 HorizonCast AI. All rights reserved.
+        </footer>
+    </div>
+</body>
+</html>
